@@ -1,0 +1,114 @@
+/* Gemeinsame HUD-Grundlage für Editor- und Widget-Fenster (gleiche Farben wie der Hauptbildschirm) */
+
+:root {
+  --nacht: #030a12;
+  --nacht-2: #061423;
+  --flaeche: rgba(8, 32, 50, 0.42);
+  --holo: #5ce1ff;
+  --holo-hell: #dff8ff;
+  --holo-mitte: #8aeaff;
+  --holo-matt: rgba(92, 225, 255, 0.55);
+  --linie: rgba(92, 225, 255, 0.16);
+  --linie-stark: rgba(92, 225, 255, 0.4);
+  --bernstein: #ffb84d;
+  --alarm: #ff5a4f;
+  --akzent: var(--holo);
+  --schrift: "Avenir Next Condensed", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+  --code: "SF Mono", "JetBrains Mono", Menlo, monospace;
+}
+
+body[data-zustand="arbeiten"] { --akzent: var(--bernstein); }
+body[data-zustand="fehler"] { --akzent: var(--alarm); }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  color: var(--holo-hell);
+  font-family: var(--schrift);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 30%, rgba(30, 120, 170, 0.16), transparent 70%),
+    linear-gradient(rgba(92, 225, 255, 0.03) 1px, transparent 1px) 0 0 / 100% 4px,
+    var(--nacht);
+}
+
+.ziehleiste {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 30px;
+  -webkit-app-region: drag;
+  z-index: 50;
+}
+
+.panel {
+  position: relative;
+  border: 1px solid var(--linie);
+  background: linear-gradient(180deg, rgba(10, 40, 60, 0.35), rgba(5, 18, 30, 0.2));
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid var(--holo);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.panel::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.panel::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+h2 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--holo-matt);
+}
+
+button {
+  font: inherit;
+  color: var(--holo);
+  background: transparent;
+  border: 1px solid var(--linie-stark);
+  cursor: pointer;
+}
+button:hover { background: rgba(92, 225, 255, 0.08); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--holo); outline-offset: 1px; }
+button:disabled { opacity: 0.35; cursor: default; background: transparent; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(92, 225, 255, 0.22); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Kleine JARVIS-Statusanzeige (Punkt + Text) */
+.jarvis-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--akzent);
+}
+.jarvis-status::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--akzent);
+  box-shadow: 0 0 10px var(--akzent);
+}
+body[data-zustand="hoeren"] .jarvis-status::before,
+body[data-zustand="denken"] .jarvis-status::before,
+body[data-zustand="arbeiten"] .jarvis-status::before,
+body[data-zustand="sprechen"] .jarvis-status::before {
+  animation: puls 1s ease-in-out infinite;
+}
+@keyframes puls { 50% { opacity: 0.35; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .jarvis-status::before { animation: none !important; }
+}

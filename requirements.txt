@@ -1,0 +1,4 @@
+faster-whisper   # Spracherkennung, läuft lokal
+sounddevice      # Mikrofon-Aufnahme
+numpy
+edge-tts         # natürliche neuronale Stimme (kostenlos, braucht Internet)

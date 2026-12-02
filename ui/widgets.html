@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' https: data:; connect-src https://api.open-meteo.com https://geocoding-api.open-meteo.com" />
+  <title>JARVIS – Widgets</title>
+  <link rel="stylesheet" href="gemeinsam.css" />
+  <link rel="stylesheet" href="widgets.css" />
+</head>
+<body data-zustand="laden">
+  <div class="ziehleiste"></div>
+
+  <header class="kopf">
+    <span class="jarvis-status"></span>
+    <p class="untertitel" id="untertitel"></p>
+  </header>
+
+  <main class="raster">
+    <!-- Musik -->
+    <section class="panel widget musik" aria-label="Musik">
+      <h2>Musik</h2>
+      <div class="musik-inhalt" id="musik-inhalt" hidden>
+        <div class="cover" id="cover"><img id="cover-bild" alt="" hidden /></div>
+        <div class="musik-text">
+          <p class="titel" id="titel"></p>
+          <p class="kuenstler" id="kuenstler"></p>
+          <p class="quelle" id="quelle"></p>
+        </div>
+        <div class="fortschritt">
+          <div class="leiste"><i id="leiste"></i></div>
+          <div class="zeiten"><span id="pos">0:00</span><span id="dauer">0:00</span></div>
+        </div>
+        <div class="steuerung">
+          <button type="button" id="zurueck" aria-label="Vorheriger Titel">
+            <svg viewBox="0 0 24 24"><path d="M6 5v14M19 5 9 12l10 7V5Z"/></svg>
+          </button>
+          <button type="button" class="haupt" id="abspielen" aria-label="Abspielen oder pausieren">
+            <svg viewBox="0 0 24 24" id="symbol-play"><path d="M8 5v14l11-7L8 5Z"/></svg>
+            <svg viewBox="0 0 24 24" id="symbol-pause" hidden><path d="M8 5v14M16 5v14"/></svg>
+          </button>
+          <button type="button" id="weiter" aria-label="Nächster Titel">
+            <svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7V5Z"/></svg>
+          </button>
+        </div>
+        <label class="lautstaerke">
+          <span>Lautstärke</span>
+          <input type="range" min="0" max="100" id="lautstaerke" />
+        </label>
+      </div>
+      <div class="musik-leer" id="musik-leer">
+        <p>Gerade läuft keine Musik.</p>
+        <button type="button" id="spotify-starten">Spotify starten</button>
+      </div>
+    </section>
+
+    <!-- Wetter -->
+    <section class="panel widget wetter" aria-label="Wetter">
+      <div class="widget-kopf">
+        <h2>Wetter</h2>
+        <button type="button" class="klein" id="ort-aendern">Ort ändern</button>
+      </div>
+      <form class="ort-form" id="ort-form" hidden>
+        <input id="ort-feld" type="text" placeholder="Stadt, z. B. Freiburg" autocomplete="off" />
+        <button type="submit">Speichern</button>
+      </form>
+      <div class="wetter-jetzt" id="wetter-jetzt">
+        <p class="hinweis">Trag oben deinen Ort ein, dann zeigt JARVIS hier das Wetter.</p>
+      </div>
+      <ol class="vorhersage" id="vorhersage"></ol>
+    </section>
+
+    <!-- System -->
+    <section class="panel widget system" aria-label="Systemverlauf">
+      <div class="widget-kopf">
+        <h2>System</h2>
+        <span class="legende"><i class="cpu"></i>Prozessor <b id="cpu-wert">–</b><i class="ram"></i>Arbeitsspeicher <b id="ram-wert">–</b></span>
+      </div>
+      <canvas id="verlauf" aria-label="Prozessor- und Arbeitsspeicher-Auslastung der letzten zwei Minuten"></canvas>
+    </section>
+
+    <!-- Terminal -->
+    <section class="panel widget terminal" aria-label="Terminal">
+      <div class="widget-kopf">
+        <h2>Terminal</h2>
+        <button type="button" class="klein" id="term-abbrechen" disabled>Abbrechen (⌃C)</button>
+      </div>
+      <pre class="ausgabe" id="ausgabe" aria-live="polite"></pre>
+      <form class="eingabezeile" id="term-form">
+        <label for="term-feld" class="prompt" id="prompt">~ ❯</label>
+        <input id="term-feld" type="text" autocomplete="off" spellcheck="false" />
+      </form>
+    </section>
+  </main>
+
+  <script src="zustand.js"></script>
+  <script src="widgets.js"></script>
+</body>
+</html>

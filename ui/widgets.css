@@ -1,0 +1,161 @@
+/* JARVIS Widgets */
+
+body { display: grid; grid-template-rows: auto 1fr; height: 100vh; }
+
+.kopf {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 38px 24px 14px;
+  border-bottom: 1px solid var(--linie);
+  min-width: 0;
+}
+.kopf .jarvis-status { flex-shrink: 0; }
+.untertitel {
+  margin: 0;
+  color: var(--holo-hell);
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.raster {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.5fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 16px;
+  padding: 16px 20px 20px;
+  min-height: 0;
+}
+.widget { padding: 16px 18px; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+.widget-kopf { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.klein { font-size: 13px; padding: 4px 9px; }
+.hinweis { color: var(--holo-matt); margin: 0; line-height: 1.5; font-size: 14px; }
+
+.terminal { grid-column: 2; grid-row: 1 / span 3; }
+/* Musik und Wetter nie zusammenquetschen */
+.musik, .wetter { min-height: auto; }
+
+/* --- Musik ------------------------------------------------------------------ */
+
+.musik-inhalt { display: grid; grid-template-columns: 96px 1fr; gap: 14px 16px; align-items: center; }
+.musik-inhalt[hidden], .musik-leer[hidden] { display: none; }
+.cover {
+  width: 96px;
+  height: 96px;
+  border: 1px solid var(--linie-stark);
+  background:
+    radial-gradient(circle, transparent 18%, rgba(92, 225, 255, 0.35) 19%, transparent 21%),
+    radial-gradient(circle, transparent 38%, rgba(92, 225, 255, 0.2) 39%, transparent 41%),
+    rgba(5, 25, 40, 0.6);
+  overflow: hidden;
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.musik-text { min-width: 0; }
+.musik-text p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.titel { font-size: 19px; font-weight: 600; color: var(--holo-hell); }
+.kuenstler { font-size: 15px; color: var(--holo-mitte); margin-top: 2px !important; }
+.quelle { font-size: 12.5px; color: var(--holo-matt); margin-top: 6px !important; }
+
+.fortschritt { grid-column: 1 / -1; }
+.leiste { height: 4px; background: rgba(92, 225, 255, 0.12); }
+.leiste i { display: block; height: 100%; width: 0; background: var(--holo); box-shadow: 0 0 8px var(--holo); transition: width 1.4s linear; }
+.zeiten { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--holo-matt); margin-top: 5px; font-variant-numeric: tabular-nums; }
+
+.steuerung { grid-column: 1 / -1; display: flex; justify-content: center; gap: 14px; }
+.steuerung button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.steuerung button.haupt { width: 54px; height: 54px; border-color: var(--holo); box-shadow: 0 0 14px rgba(92, 225, 255, 0.25); }
+.steuerung svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.steuerung svg[hidden] { display: none; }
+
+.lautstaerke { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--holo-matt); }
+.lautstaerke input { flex: 1; accent-color: var(--holo); }
+
+.musik-leer { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--holo-matt); }
+.musik-leer p { margin: 0; }
+.musik-leer button { padding: 7px 12px; font-size: 14px; }
+
+/* --- Wetter ------------------------------------------------------------------ */
+
+.ort-form { display: flex; gap: 8px; }
+.ort-form[hidden] { display: none; }
+.ort-form input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(5, 25, 40, 0.6);
+  border: 1px solid var(--linie-stark);
+  color: var(--holo-hell);
+  font: inherit;
+  padding: 6px 10px;
+}
+.ort-form button { padding: 6px 12px; }
+
+.wetter-jetzt { display: flex; align-items: center; gap: 18px; }
+.temperatur { font-size: 56px; font-weight: 500; line-height: 1; color: var(--holo-hell); text-shadow: 0 0 18px rgba(92, 225, 255, 0.4); font-variant-numeric: tabular-nums; }
+.wetter-details p { margin: 0; line-height: 1.5; }
+.wetter-details .beschreibung { font-size: 17px; color: var(--holo-hell); }
+.wetter-details .klein-text { font-size: 13.5px; color: var(--holo-matt); }
+
+.vorhersage { list-style: none; margin: 0; padding: 10px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; border-top: 1px solid var(--linie); }
+.vorhersage:empty { display: none; }
+.vorhersage li { text-align: center; font-size: 13.5px; display: grid; gap: 3px; }
+.vorhersage .tag { color: var(--holo-matt); }
+.vorhersage .werte { color: var(--holo-hell); font-variant-numeric: tabular-nums; }
+.vorhersage .werte span { color: var(--holo-matt); }
+.vorhersage .art { color: var(--holo-mitte); font-size: 12.5px; }
+
+/* --- System ------------------------------------------------------------------ */
+
+.legende { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--holo-matt); white-space: nowrap; }
+.legende i { width: 10px; height: 3px; display: inline-block; margin-left: 10px; }
+.legende i.cpu { background: var(--holo); }
+.legende i.ram { background: var(--bernstein); }
+.legende b { color: var(--holo-hell); font-weight: 500; font-variant-numeric: tabular-nums; }
+#verlauf { width: 100%; flex: 1; min-height: 90px; display: block; }
+
+/* --- Terminal ----------------------------------------------------------------- */
+
+.ausgabe {
+  flex: 1;
+  margin: 0;
+  overflow: auto;
+  font: 13.5px/1.55 var(--code);
+  color: rgba(223, 248, 255, 0.88);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding-right: 6px;
+}
+.ausgabe .befehl { color: var(--holo); }
+.ausgabe .fehler { color: #ff9b94; }
+.ausgabe .info { color: var(--holo-matt); }
+
+.eingabezeile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid var(--linie);
+  padding-top: 10px;
+  font: 14px var(--code);
+}
+.prompt { color: var(--holo); white-space: nowrap; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
+.eingabezeile input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  color: var(--holo-hell);
+  font: inherit;
+  outline: none;
+  caret-color: var(--holo);
+}
+.eingabezeile:focus-within { border-top-color: var(--linie-stark); }
+
+/* --- Schmale Fenster (wenn Editor und Widgets sich einen Bildschirm teilen) ---- */
+
+@media (max-width: 900px) {
+  .raster { grid-template-columns: 1fr; grid-template-rows: auto auto auto minmax(260px, 1fr); overflow: auto; }
+  .terminal { grid-column: 1; grid-row: auto; min-height: 320px; }
+  .system { min-height: 190px; }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "jarvis-hud",
+  "version": "1.0.0",
+  "description": "HUD-Oberfläche für JARVIS",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "bauen": "npx --yes @electron/packager . JARVIS --platform=darwin --arch=arm64 --icon=icon.icns --out=dist --overwrite --ignore=\"^/dist\" --ignore=\"JARVIS starten.command\"",
+    "installieren": "npm run bauen && rm -rf /Applications/JARVIS.app && cp -R dist/JARVIS-darwin-arm64/JARVIS.app /Applications/ && xattr -cr /Applications/JARVIS.app"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0"
+  },
+  "dependencies": {
+    "monaco-editor": "^0.52.0"
+  }
+}

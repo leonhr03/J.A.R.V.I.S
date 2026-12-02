@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>JARVIS – Code</title>
+  <link rel="stylesheet" href="gemeinsam.css" />
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body data-zustand="laden">
+  <div class="ziehleiste"></div>
+
+  <header class="kopf">
+    <div class="projekt-titel">
+      <h1 id="projekt-name">Code</h1>
+      <span class="projekt-pfad" id="projekt-pfad"></span>
+    </div>
+    <div class="kopf-aktionen">
+      <button type="button" id="projekt-oeffnen">Projekt öffnen</button>
+      <button type="button" id="im-finder" disabled>Im Finder zeigen</button>
+      <span class="jarvis-status"></span>
+    </div>
+  </header>
+
+  <main class="arbeitsflaeche">
+    <aside class="panel explorer" aria-label="Dateien">
+      <h2>Dateien</h2>
+      <ul class="baum" id="baum" role="tree"></ul>
+    </aside>
+
+    <section class="panel code" aria-label="Code">
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div class="editor-flaeche" id="editor-flaeche">
+        <div class="leer" id="leer">
+          <p class="leer-titel">Noch kein Projekt offen.</p>
+          <p>Sag JARVIS zum Beispiel „Öffne mein Projekt im Editor“ – oder wähl selbst eins aus.</p>
+          <button type="button" id="leer-oeffnen">Projekt öffnen</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel aenderungen" aria-label="Von JARVIS geändert">
+      <h2>Von JARVIS geändert</h2>
+      <ol class="aenderungsliste" id="aenderungen"></ol>
+      <p class="hinweis" id="aenderungen-leer">Wenn JARVIS Dateien schreibt, erscheinen sie hier und öffnen sich automatisch.</p>
+    </aside>
+  </main>
+
+  <footer class="statusleiste">
+    <span id="status-datei">Keine Datei</span>
+    <span class="rechts">
+      <span id="status-sprache"></span>
+      <span id="status-position"></span>
+      <span id="status-gespeichert"></span>
+    </span>
+  </footer>
+
+  <script src="zustand.js"></script>
+  <script src="node_modules/monaco-editor/min/vs/loader.js" onerror="window.__ohneMonaco = true"></script>
+  <script src="editor.js"></script>
+</body>
+</html>

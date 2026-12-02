@@ -1,0 +1,107 @@
+# JARVIS Aussprache-Wörterbuch
+#
+# So funktioniert's: Links das Wort, rechts, wie die deutsche Stimme es lesen soll.
+# Schreib die rechte Seite so, wie du das Wort auf Deutsch "lautschriftlich" schreiben würdest.
+# Groß-/Kleinschreibung links ist egal. Zeilen mit # werden ignoriert.
+#
+# Wort testen:   python stimmen_test.py "Öffne bitte Spotify, Sir."
+# Nach Änderungen JARVIS neu starten.
+
+# --- JARVIS & Iron Man ---
+Jarvis = Dschaawis
+Sir = Ssör
+Iron Man = Eiern Män
+Tony Stark = Tohni Stark
+Stark Industries = Stark Industris
+Avengers = Äwendschers
+Friday = Freidäi
+
+# --- KI ---
+Claude = Klohd
+ChatGPT = Tschätt-Dschi-Pi-Ti
+OpenAI = Ohpen-Ei-Ei
+AI = Ei-Ei
+API = Ei-Pi-Ei
+Prompt = Prommpt
+Chatbot = Tschättbott
+
+# --- Apple & Geräte ---
+Mac = Mäck
+MacBook = Mäckbuck
+iPhone = Ei-Fohn
+iPad = Ei-Päd
+AirPods = Ähr-Potts
+Apple = Äppel
+Laptop = Läpptopp
+Desktop = Dessktopp
+Smartphone = Smartfohn
+Bluetooth = Bluhtuhs
+WLAN = Weh-Lan
+WiFi = Wei-Fei
+USB = U-Es-Beh
+
+# --- Apps & Dienste ---
+Google = Guhgel
+YouTube = Juhtjuhb
+Netflix = Nettflicks
+Spotify = Spottifei
+WhatsApp = Wotts-Äpp
+Instagram = Instagrämm
+TikTok = Tick-Tock
+Discord = Diskord
+Steam = Stiem
+Minecraft = Meinkräft
+Chrome = Krohm
+Microsoft = Meikrosoft
+Windows = Windohs
+Teams = Tiems
+Jira = Dschira
+
+# --- Coding ---
+GitHub = Gitt-Hab
+Git = Gitt
+Python = Peiten
+JavaScript = Dschawa-Skript
+TypeScript = Teip-Skript
+React Native = Riäckt Näitiw
+React = Riäckt
+Node = Nohd
+Firebase = Feierbäis
+Tailscale = Teilskäil
+Code = Kohd
+Coding = Kohding
+Bug = Back
+Bugs = Backs
+Feature = Fietscher
+Features = Fietschers
+Update = Apdäit
+Updates = Apdäits
+Download = Daunlohd
+Downloads = Daunlohds
+Upload = Aplohd
+Server = Sörwer
+Cloud = Klaud
+Browser = Brauser
+Software = Softwähr
+Hardware = Hardwähr
+Login = Logginn
+Password = Passwörd
+Online = Onlein
+Offline = Offlein
+
+# --- Alltag ---
+App = Äpp
+Apps = Äpps
+E-Mail = Ih-Mäil
+Mail = Mäil
+Meeting = Mieting
+Team = Tiem
+Feedback = Fiedbäck
+Playlist = Pläilist
+Podcast = Pottkast
+Game = Gäim
+Games = Gäims
+Gaming = Gäiming
+Timer = Teimer
+Weekend = Wiekend
+Okay = Okeh

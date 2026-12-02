@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <title>JARVIS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-zustand="laden">
+  <div class="ziehleiste"></div>
+
+  <main class="hud">
+    <!-- Links: System -->
+    <aside class="panel system" aria-label="Systemstatus">
+      <div class="uhr">
+        <div class="uhrzeit" id="uhrzeit">--:--</div>
+        <div class="sekunden" id="sekunden">00</div>
+      </div>
+      <div class="datum" id="datum"></div>
+
+      <div class="messwerte">
+        <div class="messwert" data-wert="cpu">
+          <div class="mw-kopf"><span>Prozessor</span><span class="mw-zahl" id="cpu-zahl">–</span></div>
+          <div class="balken"><i id="cpu-balken"></i></div>
+        </div>
+        <div class="messwert" data-wert="ram">
+          <div class="mw-kopf"><span>Arbeitsspeicher</span><span class="mw-zahl" id="ram-zahl">–</span></div>
+          <div class="balken"><i id="ram-balken"></i></div>
+        </div>
+        <div class="messwert" data-wert="speicher">
+          <div class="mw-kopf"><span>Festplatte</span><span class="mw-zahl" id="speicher-zahl">–</span></div>
+          <div class="balken"><i id="speicher-balken"></i></div>
+        </div>
+        <div class="messwert" data-wert="akku">
+          <div class="mw-kopf"><span id="akku-titel">Akku</span><span class="mw-zahl" id="akku-zahl">–</span></div>
+          <div class="balken"><i id="akku-balken"></i></div>
+        </div>
+      </div>
+
+      <dl class="details">
+        <div><dt>Rechner</dt><dd id="rechner">–</dd></div>
+        <div><dt>Läuft seit</dt><dd id="laufzeit">–</dd></div>
+        <div><dt>Stimme</dt><dd id="stimme">–</dd></div>
+        <div><dt>Gehirn</dt><dd id="modell">–</dd></div>
+        <div><dt>Systemzugriff</dt><dd id="zugriff">–</dd></div>
+      </dl>
+    </aside>
+
+    <!-- Mitte: Reaktor -->
+    <section class="mitte">
+      <div class="reaktor-rahmen">
+        <canvas id="reaktor" aria-hidden="true"></canvas>
+        <button class="reaktor-knopf" id="reaktor-knopf" aria-label="Sprechen (Leertaste)"></button>
+      </div>
+
+      <div class="name">J.A.R.V.I.S.</div>
+      <div class="zustand" id="zustand" role="status" aria-live="polite">Systeme starten…</div>
+      <p class="untertitel" id="untertitel"></p>
+
+      <form class="eingabe" id="eingabe">
+        <button type="button" class="mikro" id="mikro" aria-label="Sprechen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </button>
+        <input id="textfeld" type="text" autocomplete="off" placeholder="Schreib JARVIS etwas …" />
+        <button type="submit" class="senden" id="senden">Senden</button>
+      </form>
+      <div class="tasten">
+        <span><kbd>Leertaste</kbd> sprechen</span>
+        <span><kbd>Esc</kbd> abbrechen</span>
+        <button type="button" class="link" id="neu">Neues Gespräch</button>
+      </div>
+    </section>
+
+    <!-- Rechts: Gespräch & Aktivität -->
+    <aside class="rechts">
+      <section class="panel gespraech" aria-label="Gespräch">
+        <h2>Gespräch</h2>
+        <div class="verlauf" id="verlauf">
+          <p class="leer">Sag „Hallo“ oder frag JARVIS, was er für dich tun kann.</p>
+        </div>
+      </section>
+      <section class="panel aktivitaet" aria-label="Aktivität">
+        <h2>Aktivität</h2>
+        <ol class="protokoll" id="protokoll"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <div class="meldung" id="meldung" hidden>
+    <p id="meldung-text"></p>
+    <button type="button" id="neustart">JARVIS neu starten</button>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
